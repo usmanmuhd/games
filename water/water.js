@@ -186,6 +186,7 @@ function build() {
   buttons = game.tubes.map((_, i) => { const b = board.appendChild(document.createElement('button')); b.type = 'button'; b.dataset.i = i; return b });
 }
 function start(level) {
+  save('water:level', level);
   $('start').close(); $('end').close();
   game = { v: 1, level, tubes: generate(level), past: [], undone: 0, hints: 0 };
   build(); reset('Tap a tube, then tap where to pour it.');
@@ -216,7 +217,8 @@ $('restart').onclick = () => { while (game.past.length) { const [a, b, n] = game
 $('letters').onclick = () => { letters = !letters; save('water:letters', letters); status(); wake() };
 $('levels').onclick = e => { const b = e.target.closest('button'); if (b) start(b.dataset.level) };
 $('new').onclick = choose; $('change').onclick = () => { $('end').close(); choose() }; $('again').onclick = () => start(game.level); $('keep').onclick = () => $('start').close();
-$('start').addEventListener('cancel', e => { if (!live()) e.preventDefault() });
+// Closing the picker without choosing starts the last level played, so there is always a game on screen.
+$('start').addEventListener('close', () => { if (!game) start(load('water:level') || 'easy') });
 new ResizeObserver(layout).observe(board);
 new MutationObserver(tint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', tint);

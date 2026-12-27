@@ -124,6 +124,7 @@ function choose() {
   $('start').showModal();
 }
 function start(level) {
+  save('sudoku:level', level);
   $('start').close(); $('end').close();
   const id = ++job, worker = new Worker('/sudoku/worker.js', { type: 'module' });
   board.classList.add('wait'); say('Making your puzzle…');
@@ -142,7 +143,8 @@ $('levels').onclick = e => { const b = e.target.closest('button'); if (b) start(
 $('new').onclick = $('change').onclick = () => { $('end').close(); choose() };
 $('again').onclick = () => start(game.level);
 $('keep').onclick = () => $('start').close();
-$('start').addEventListener('cancel', e => { if (!game) e.preventDefault() });
+// Closing the picker without choosing starts the last level played, so there is always a game on screen.
+$('start').addEventListener('close', () => { if (!game && !job) start(load('sudoku:level') || 'easy') });
 $('notes').onclick = () => { noting = !noting; draw() };
 $('erase').onclick = erase; $('hint').onclick = hint;
 

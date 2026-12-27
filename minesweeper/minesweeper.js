@@ -99,6 +99,7 @@ function win(i) {
 }
 
 function start(level, again) {
+  save('minesweeper:level', level);
   $('start').close(); $('end').close(); flagging = false;
   const n = LEVELS[level].w * LEVELS[level].h, { mines, first } = again || {};
   game = { v: 1, level, mines: mines || null, first, open: Array(n).fill(0), flag: Array(n).fill(0), secs: 0, hints: 0, state: 'new', hit: null, hint: null };
@@ -144,7 +145,8 @@ $('levels').onclick = e => { const b = e.target.closest('button'); if (b) start(
 $('new').onclick = choose; $('change').onclick = () => { $('end').close(); choose() };
 $('again').onclick = () => start(game.level); $('retry').onclick = () => start(game.level, game);
 $('keep').onclick = () => $('start').close();
-$('start').addEventListener('cancel', e => { if (!game) e.preventDefault() });
+// Closing the picker without choosing starts the last level played, so there is always a game on screen.
+$('start').addEventListener('close', () => { if (!game) start(load('minesweeper:level') || 'easy') });
 
 // The clock starts with the first cell and stops while the page is hidden or a dialog is open.
 setInterval(() => {
