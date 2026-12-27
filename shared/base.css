@@ -20,3 +20,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;touch-action:ma
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;border:1.5px solid var(--line);background:none;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
 .btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 @media(hover:hover){.btn:not(:disabled):hover{background:var(--hot);border-color:var(--hot);color:#10211c}}
+/* Installed on a computer with the title bar hidden, the header takes its place and moves the window. */
+@media(display-mode:window-controls-overlay){
+  .top{position:sticky;top:0;z-index:5;max-width:none;min-height:max(44px,env(titlebar-area-height,44px));background:var(--bg);-webkit-app-region:drag;app-region:drag;
+    padding:0 calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 20px) 0 calc(env(titlebar-area-x,0px) + 20px)}
+  .top a,.top button{-webkit-app-region:no-drag;app-region:no-drag}
+}

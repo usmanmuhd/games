@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>2048, free and offline</title>
+  <meta name="description" content="Play 2048: slide and merge tiles to reach 2048. With undo and a saved best score. Free, works offline, no ads.">
+  <meta property="og:title" content="2048, free and offline">
+  <meta property="og:description" content="Play 2048: slide and merge tiles to reach 2048. With undo and a saved best score. Free, works offline, no ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.usmanmuhd.dev/2048/">
+  <meta property="og:image" content="https://games.usmanmuhd.dev/icons/icon-512.png">
+  <link rel="canonical" href="https://games.usmanmuhd.dev/2048/">
+  <meta name="theme-color" content="#0b1512">
+  <meta name="apple-mobile-web-app-title" content="Games">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/game.css">
+  <link rel="stylesheet" href="/2048/2048.css">
+  <script type="module" src="/2048/2048.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+    <button id="theme" type="button"></button>
+  </header>
+  <main class="play">
+    <div class="status">
+      <h1>2048 <button id="new" type="button">New game</button></h1>
+      <dl>
+        <div><dt>Score</dt><dd id="score">0</dd></div>
+        <div><dt>Best</dt><dd id="best">0</dd></div>
+        <div><dt>Top tile</dt><dd id="top">2</dd></div>
+      </dl>
+    </div>
+    <div class="frame"><div id="board" role="group" tabindex="0" aria-label="2048 board. Use the arrow keys to slide the tiles."></div></div>
+    <div class="side">
+      <p id="say" role="status"></p>
+      <div class="tools">
+        <button id="undo" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
+      </div>
+      <p id="rules">Swipe, or use the arrow keys, to slide every tile. Two matching tiles merge into one and score their total. You can undo three moves in each game.</p>
+    </div>
+  </main>
+
+  <dialog id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Start again?</h2>
+    <p>Your current game will end.</p>
+    <div class="row"><button class="btn main" id="fresh" type="button">New game</button><button class="btn" id="keep" type="button">Keep playing</button></div>
+  </dialog>
+  <dialog id="end" aria-labelledby="end-title">
+    <h2 id="end-title"></h2>
+    <p class="big" id="end-score"></p>
+    <p id="end-more"></p>
+    <div class="row"><button class="btn main" id="on" type="button">Keep going</button><button class="btn" id="back" type="button">Undo last move</button><button class="btn" id="again" type="button">New game</button></div>
+  </dialog>
+</body>
+</html>

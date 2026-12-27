@@ -1,7 +1,7 @@
 // Offline support for every game in games.js. Fresh files when online, saved ones when the network is slow or gone.
 importScripts('/games.js');
-const CACHE = 'games-v1', FONTS = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap';
-const FILES = ['/', '/games.js', '/home.js', '/manifest.webmanifest', '/shared/base.css', '/shared/shell.js', '/icons/icon.svg', '/icons/icon-192.png',
+const CACHE = 'games-v2', FONTS = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap';
+const FILES = ['/', '/games.js', '/home.js', '/manifest.webmanifest', '/shared/base.css', '/shared/game.css', '/shared/shell.js', '/icons/icon.svg', '/icons/icon-192.png',
   ...GAMES.flatMap(g => g.files.map(f => `/${g.id}/${f}`))];
 
 // The fonts are a nicety, so a failure here never blocks installing.

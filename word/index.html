@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Word Guess, a new word every day</title>
+  <meta name="description" content="Guess the five-letter word in six tries. One daily word for everyone, plus as many random words as you like. Free, works offline, no ads.">
+  <meta property="og:title" content="Word Guess, a new word every day">
+  <meta property="og:description" content="Guess the five-letter word in six tries. One daily word for everyone, plus as many random words as you like. Free, works offline, no ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.usmanmuhd.dev/word/">
+  <meta property="og:image" content="https://games.usmanmuhd.dev/icons/icon-512.png">
+  <link rel="canonical" href="https://games.usmanmuhd.dev/word/">
+  <meta name="theme-color" content="#0b1512">
+  <meta name="apple-mobile-web-app-title" content="Games">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/game.css">
+  <link rel="stylesheet" href="/word/word.css">
+  <script type="module" src="/word/word.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+    <button id="theme" type="button"></button>
+  </header>
+  <main class="play">
+    <div class="status">
+      <h1>Word Guess</h1>
+      <div class="modes" role="group" aria-label="Which word to play"><button id="daily" type="button">Today’s word</button><button id="random" type="button">Random word</button></div>
+    </div>
+    <div class="frame"><div id="board" role="group" aria-label="Your guesses"></div></div>
+    <div class="side">
+      <p id="say" role="status"></p>
+      <div id="keys" role="group" aria-label="Keyboard"><div><button type="button" data-k="q">q</button><button type="button" data-k="w">w</button><button type="button" data-k="e">e</button><button type="button" data-k="r">r</button><button type="button" data-k="t">t</button><button type="button" data-k="y">y</button><button type="button" data-k="u">u</button><button type="button" data-k="i">i</button><button type="button" data-k="o">o</button><button type="button" data-k="p">p</button></div><div><button type="button" data-k="a">a</button><button type="button" data-k="s">s</button><button type="button" data-k="d">d</button><button type="button" data-k="f">f</button><button type="button" data-k="g">g</button><button type="button" data-k="h">h</button><button type="button" data-k="j">j</button><button type="button" data-k="k">k</button><button type="button" data-k="l">l</button></div><div><button type="button" data-k="Enter" class="wide">Enter</button><button type="button" data-k="z">z</button><button type="button" data-k="x">x</button><button type="button" data-k="c">c</button><button type="button" data-k="v">v</button><button type="button" data-k="b">b</button><button type="button" data-k="n">n</button><button type="button" data-k="m">m</button><button type="button" data-k="Backspace" class="wide" aria-label="Delete"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 9.5l5 5M17 9.5l-5 5"/></svg></button></div></div>
+      <div class="row" id="after" hidden><button class="btn main" id="results" type="button">See results</button><button class="btn" id="next" type="button">Random word</button></div>
+      <p id="rules"><b class="k2">Green square</b> right letter, right place. <b class="k1">Yellow circle</b> in the word, but somewhere else.</p>
+    </div>
+  </main>
+
+  <dialog id="end" aria-labelledby="end-title">
+    <h2 id="end-title"></h2>
+    <p id="end-more"></p>
+    <dl id="stats"></dl>
+    <ol id="spread" aria-label="Wins by number of guesses"></ol>
+    <div class="row"><button class="btn main" id="share" type="button">Share result</button><button class="btn" id="another" type="button">Random word</button><button class="btn" id="close" type="button">Close</button></div>
+  </dialog>
+</body>
+</html>
