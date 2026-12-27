@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Water Sort: Free Colour Puzzle, No Ads, with Hints</title>
+  <meta name="description" content="Free Water Sort puzzle. Pour the colours until every tube holds just one. Four levels, unlimited undo and hints that spot dead ends. No ads, works offline.">
+  <meta property="og:title" content="Water Sort: Free Colour Puzzle, No Ads, with Hints">
+  <meta property="og:description" content="Free Water Sort puzzle. Pour the colours until every tube holds just one. Four levels, unlimited undo and hints that spot dead ends. No ads, works offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Games by Muhammad Usman">
+  <meta property="og:url" content="https://games.usmanmuhd.dev/water/">
+  <meta property="og:image" content="https://games.usmanmuhd.dev/water/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Water Sort, a free puzzle game">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://games.usmanmuhd.dev/water/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["VideoGame","WebApplication"],"@id":"https://games.usmanmuhd.dev/water/#game","name":"Water Sort","url":"https://games.usmanmuhd.dev/water/","description":"Free Water Sort puzzle. Pour the colours until every tube holds just one. Four levels, unlimited undo and hints that spot dead ends. No ads, works offline.","image":"https://games.usmanmuhd.dev/water/preview.png","genre":"Puzzle","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://usmanmuhd.dev/#me","name":"Muhammad Usman","url":"https://usmanmuhd.dev/"},"isPartOf":{"@id":"https://games.usmanmuhd.dev/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://games.usmanmuhd.dev/"},{"@type":"ListItem","position":2,"name":"Water Sort","item":"https://games.usmanmuhd.dev/water/"}]}]}</script>
+  <meta name="theme-color" content="#0b1512">
+  <meta name="apple-mobile-web-app-title" content="Games">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/game.css">
+  <link rel="stylesheet" href="/water/water.css">
+  <script type="module" src="/water/water.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+    <button id="theme" type="button"></button>
+  </header>
+  <main class="play">
+    <div class="status">
+      <h1>Water Sort <button id="new" type="button"><span id="level">Level</span><small>New game</small></button></h1>
+      <dl>
+        <div><dt>Pours</dt><dd id="moves">0</dd></div>
+        <div><dt>Sorted</dt><dd id="sorted">0/0</dd></div>
+        <div><dt>Solved</dt><dd id="wins">0</dd></div>
+      </dl>
+    </div>
+    <div class="frame"><div id="board" role="group" aria-label="Tubes"><canvas aria-hidden="true"></canvas></div></div>
+    <div class="side">
+      <p id="say" role="status"></p>
+      <div class="tools">
+        <button id="undo" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+        <button id="restart" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v5h5M4.6 9A8 8 0 1 1 4 13"/></svg>Restart</button>
+        <button id="letters" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l7-15 7 15M7.8 13h8.4"/></svg>Letters</button>
+        <button id="hint" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>Hint</button>
+      </div>
+      <p id="rules">Tap a tube to pick it up, then tap another to pour. Colours only pour onto the same colour, or into an empty tube. Letters help if some colours look alike.</p>
+    </div>
+  </main>
+  <section class="about">
+    <div><h2>How to play Water Sort</h2><p>Each tube holds four portions of colour. Pour from tube to tube until every tube holds a single colour. You can only pour onto a matching colour with room above it, or into an empty tube.</p></div>
+    <div><h2>Always solvable</h2><p>Every puzzle is new, and each one is checked before you see it, so there is always a way to finish. You can undo as many pours as you like, and a hint tells you if you’ve reached a dead end.</p></div>
+    <div><h2>A tip for harder levels</h2><p>Empty tubes are your most valuable space. Before you use one, look for a pour that uncovers a colour you can match straight away, and try to empty a tube completely as early as you can.</p></div>
+    <nav aria-label="More games"><h2>More games</h2><a href="/sudoku/">Sudoku</a><a href="/minesweeper/">Minesweeper</a><a href="/2048/">2048</a><a href="/word/">Word Guess</a></nav>
+  </section>
+
+  <dialog id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Choose a level</h2>
+    <p id="warn" hidden>Your current game will end.</p>
+    <p>Every puzzle is new and can be finished.</p>
+    <ul id="levels"></ul>
+    <button class="btn" id="keep" type="button" hidden>Keep playing</button>
+  </dialog>
+  <dialog id="end" aria-labelledby="end-title">
+    <h2 id="end-title">All sorted</h2>
+    <p class="big" id="end-moves"></p>
+    <p id="end-more"></p>
+    <div class="row"><button class="btn main" id="again" type="button">New puzzle</button><button class="btn" id="change" type="button">Change level</button></div>
+  </dialog>
+</body>
+</html>

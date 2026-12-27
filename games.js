@@ -7,4 +7,5 @@ self.GAMES = [
   { id: 'minesweeper', files: ['', 'minesweeper.css', 'minesweeper.js', 'engine.js', 'cover.svg'] },
   { id: '2048', files: ['', '2048.css', '2048.js', 'engine.js', 'cover.svg'] },
   { id: 'word', files: ['', 'word.css', 'word.js', 'engine.js', 'words.js', 'cover.svg'] },
+  { id: 'water', files: ['', 'water.css', 'water.js', 'engine.js', 'cover.svg'] },
 ];

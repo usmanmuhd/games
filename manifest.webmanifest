@@ -70,6 +70,16 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "Water Sort",
+      "url": "/water/",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
