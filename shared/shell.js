@@ -19,3 +19,10 @@ navigator.serviceWorker?.register('/sw.js').catch(() => {});
 export const load = key => { try { return JSON.parse(localStorage.getItem(key)) } catch { return null } };
 export const save = (key, value) => { try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, JSON.stringify(value)) } catch {} };
 export const clock = s => `${s >= 3600 ? (s / 3600 | 0) + ':' + String(s / 60 % 60 | 0).padStart(2, '0') : s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
+
+// Cloudflare Web Analytics: page visits only, without cookies. It runs on the live site alone, so local testing isn't counted.
+if (location.hostname === 'games.usmanmuhd.dev') {
+  const s = document.createElement('script');
+  s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.dataset.cfBeacon = '{"token": "d57cd408dbeb45e8acdaedda3817d086"}';
+  document.head.append(s);
+}
