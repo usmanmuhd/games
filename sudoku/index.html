@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Sudoku, free and offline</title>
+  <meta name="description" content="Play Sudoku with four levels, scoring and hints that explain the next step. Free, works offline, no ads.">
+  <meta property="og:title" content="Sudoku, free and offline">
+  <meta property="og:description" content="Play Sudoku with four levels, scoring and hints that explain the next step. Free, works offline, no ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.usmanmuhd.dev/sudoku/">
+  <meta property="og:image" content="https://games.usmanmuhd.dev/icons/icon-512.png">
+  <link rel="canonical" href="https://games.usmanmuhd.dev/sudoku/">
+  <meta name="theme-color" content="#0b1512">
+  <meta name="apple-mobile-web-app-title" content="Games">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/sudoku/sudoku.css">
+  <script type="module" src="/sudoku/sudoku.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+    <button id="theme" type="button"></button>
+  </header>
+  <main class="play">
+    <div class="status">
+      <h1>Sudoku <button id="new" type="button"><span id="level">Level</span><small>New game</small></button></h1>
+      <dl>
+        <div><dt>Score</dt><dd id="score">0</dd></div>
+        <div><dt>Mistakes</dt><dd id="wrong">0</dd></div>
+        <div><dt>Time</dt><dd id="time">0:00</dd></div>
+      </dl>
+    </div>
+    <div class="frame"><div id="board" role="grid" aria-label="Sudoku board"></div></div>
+    <div class="side">
+      <p id="say" role="status"></p>
+      <div id="pad" role="group" aria-label="Numbers"></div>
+      <div class="tools">
+        <button id="notes" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>Notes</button>
+        <button id="erase" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 9.5l5 5M17 9.5l-5 5"/></svg>Erase</button>
+        <button id="hint" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg><span>Hint</span></button>
+      </div>
+      <p id="rules"></p>
+    </div>
+  </main>
+
+  <dialog id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Choose a level</h2>
+    <p id="warn" hidden>Your current game will end.</p>
+    <p>Every game is a new, random puzzle.</p>
+    <ul id="levels"></ul>
+    <button class="btn" id="keep" type="button" hidden>Keep playing</button>
+  </dialog>
+  <dialog id="end" aria-labelledby="end-title">
+    <h2 id="end-title">Solved</h2>
+    <p class="big" id="end-score"></p>
+    <p id="end-more"></p>
+    <div class="row"><button class="btn main" id="again" type="button">New puzzle</button><button class="btn" id="change" type="button">Change level</button></div>
+  </dialog>
+</body>
+</html>
