@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>2048, free and offline</title>
-  <meta name="description" content="Play 2048: slide and merge tiles to reach 2048. With undo and a saved best score. Free, works offline, no ads.">
-  <meta property="og:title" content="2048, free and offline">
-  <meta property="og:description" content="Play 2048: slide and merge tiles to reach 2048. With undo and a saved best score. Free, works offline, no ads.">
+  <title>Play 2048 Free Online, with Undo and No Ads</title>
+  <meta name="description" content="Free 2048 with smooth swipes, three undos a game and a saved best score. Merge matching tiles to reach 2048, then keep going. No ads, works offline.">
+  <meta property="og:title" content="Play 2048 Free Online, with Undo and No Ads">
+  <meta property="og:description" content="Free 2048 with smooth swipes, three undos a game and a saved best score. Merge matching tiles to reach 2048, then keep going. No ads, works offline.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Games by Muhammad Usman">
   <meta property="og:url" content="https://games.usmanmuhd.dev/2048/">
-  <meta property="og:image" content="https://games.usmanmuhd.dev/icons/icon-512.png">
+  <meta property="og:image" content="https://games.usmanmuhd.dev/2048/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2048, a free puzzle game">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://games.usmanmuhd.dev/2048/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["VideoGame","WebApplication"],"@id":"https://games.usmanmuhd.dev/2048/#game","name":"2048","url":"https://games.usmanmuhd.dev/2048/","description":"Free 2048 with smooth swipes, three undos a game and a saved best score. Merge matching tiles to reach 2048, then keep going. No ads, works offline.","image":"https://games.usmanmuhd.dev/2048/preview.png","genre":"Puzzle","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://usmanmuhd.dev/#me","name":"Muhammad Usman","url":"https://usmanmuhd.dev/"},"isPartOf":{"@id":"https://games.usmanmuhd.dev/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://games.usmanmuhd.dev/"},{"@type":"ListItem","position":2,"name":"2048","item":"https://games.usmanmuhd.dev/2048/"}]}]}</script>
   <meta name="theme-color" content="#0b1512">
   <meta name="apple-mobile-web-app-title" content="Games">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -48,6 +54,12 @@
       <p id="rules">Swipe, or use the arrow keys, to slide every tile. Two matching tiles merge into one and score their total. You can undo three moves in each game.</p>
     </div>
   </main>
+  <section class="about">
+    <div><h2>How to play 2048</h2><p>Swipe or press an arrow key to slide every tile. When two tiles with the same number meet, they merge into one. A new tile appears after each move, and the game ends when nothing can move.</p></div>
+    <div><h2>A good strategy</h2><p>Keep your largest tile in one corner and build down from it along the edge. Try to use only two or three directions, so the large tile stays where it is.</p></div>
+    <div><h2>After 2048</h2><p>Reaching 2048 isn’t the end. Keep going for 4096 and beyond, and your best score is saved on your device.</p></div>
+    <nav aria-label="More games"><h2>More games</h2><a href="/sudoku/">Sudoku</a><a href="/minesweeper/">Minesweeper</a><a href="/word/">Word Guess</a></nav>
+  </section>
 
   <dialog id="start" aria-labelledby="start-title">
     <h2 id="start-title">Start again?</h2>

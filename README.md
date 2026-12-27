@@ -4,10 +4,11 @@ Puzzle games at [games.usmanmuhd.dev](https://games.usmanmuhd.dev). It installs 
 
 ## Add a game
 
-1. Make a folder with an `index.html` and a `cover.svg` (3:2). Copy the `<head>` from `sudoku/index.html`. `shared/game.css` has the common layout, buttons and dialogs.
+1. Make a folder with an `index.html`, a `cover.svg` (3:2) and a `preview.png` (1200x630, shown when the link is shared). Copy the `<head>` from `sudoku/index.html` and change the wording. `shared/game.css` has the common layout, buttons and dialogs.
 2. Add an entry to `games.js`, listing the files it needs offline.
+3. Add a card to `index.html` and the address to `sitemap.xml`.
 
-The home page and offline support pick it up from there. `shared/` has the colours, buttons, light and dark mode, and saving. A game can show its progress on the home page by saving a line of text as `<id>:summary`.
+`node --test tests/` checks that nothing was missed. `shared/` has the colours, buttons, light and dark mode, and saving. A game can show its progress on the home page by saving a line of text as `<id>:summary`.
 
 ## Run and test
 

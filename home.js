@@ -1,12 +1,9 @@
 import { load } from '/shared/shell.js';
-const list = document.getElementById('list');
-for (const g of GAMES) {
-  const li = document.createElement('li'), now = load(`${g.id}:summary`);
-  li.innerHTML = `<a href="/${g.id}/"><img src="/${g.id}/cover.svg" alt="" width="900" height="600"><div><h2></h2><p></p></div></a>`;
-  li.querySelector('h2').textContent = g.name;
-  li.querySelector('p').textContent = g.about;
-  if (now) { const p = document.createElement('p'); p.className = 'now'; p.textContent = now; li.querySelector('div').append(p) }
-  list.append(li);
+// The cards are in index.html so search engines can read them. This adds each game's saved progress.
+for (const card of document.querySelectorAll('[data-game]')) {
+  const now = load(`${card.dataset.game}:summary`);
+  if (!now) continue;
+  const p = document.createElement('p'); p.className = 'now'; p.textContent = now; card.querySelector('div').append(p);
 }
 
 // Installing: a button where the browser offers one, and directions on iPhone and iPad where it doesn't.

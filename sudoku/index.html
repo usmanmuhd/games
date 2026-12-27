@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Sudoku, free and offline</title>
-  <meta name="description" content="Play Sudoku with four levels, scoring and hints that explain the next step. Free, works offline, no ads.">
-  <meta property="og:title" content="Sudoku, free and offline">
-  <meta property="og:description" content="Play Sudoku with four levels, scoring and hints that explain the next step. Free, works offline, no ads.">
+  <title>Play Sudoku Free Online, with Hints and No Ads</title>
+  <meta name="description" content="Free Sudoku with a new random puzzle every time. Easy to Expert, notes, and hints that explain the next step. No ads or sign-up, and it works offline.">
+  <meta property="og:title" content="Play Sudoku Free Online, with Hints and No Ads">
+  <meta property="og:description" content="Free Sudoku with a new random puzzle every time. Easy to Expert, notes, and hints that explain the next step. No ads or sign-up, and it works offline.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Games by Muhammad Usman">
   <meta property="og:url" content="https://games.usmanmuhd.dev/sudoku/">
-  <meta property="og:image" content="https://games.usmanmuhd.dev/icons/icon-512.png">
+  <meta property="og:image" content="https://games.usmanmuhd.dev/sudoku/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sudoku, a free puzzle game">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://games.usmanmuhd.dev/sudoku/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["VideoGame","WebApplication"],"@id":"https://games.usmanmuhd.dev/sudoku/#game","name":"Sudoku","url":"https://games.usmanmuhd.dev/sudoku/","description":"Free Sudoku with a new random puzzle every time. Easy to Expert, notes, and hints that explain the next step. No ads or sign-up, and it works offline.","image":"https://games.usmanmuhd.dev/sudoku/preview.png","genre":"Puzzle","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://usmanmuhd.dev/#me","name":"Muhammad Usman","url":"https://usmanmuhd.dev/"},"isPartOf":{"@id":"https://games.usmanmuhd.dev/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Games","item":"https://games.usmanmuhd.dev/"},{"@type":"ListItem","position":2,"name":"Sudoku","item":"https://games.usmanmuhd.dev/sudoku/"}]}]}</script>
   <meta name="theme-color" content="#0b1512">
   <meta name="apple-mobile-web-app-title" content="Games">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -51,6 +57,12 @@
       <p id="rules"></p>
     </div>
   </main>
+  <section class="about">
+    <div><h2>How to play Sudoku</h2><p>Fill the grid so that every row, every column and every 3×3 box contains each number from 1 to 9 once. Pick a cell, then pick a number. Use notes to pencil in the numbers a cell could still be.</p></div>
+    <div><h2>Levels and scoring</h2><p>Easy, Medium, Hard and Expert puzzles all have exactly one solution. A right number earns points and a wrong one costs half as many. Harder levels are worth more.</p></div>
+    <div><h2>When you’re stuck</h2><p>A hint shows which cell to look at and explains why, so you learn the technique instead of only seeing the answer.</p></div>
+    <nav aria-label="More games"><h2>More games</h2><a href="/minesweeper/">Minesweeper</a><a href="/2048/">2048</a><a href="/word/">Word Guess</a></nav>
+  </section>
 
   <dialog id="start" aria-labelledby="start-title">
     <h2 id="start-title">Choose a level</h2>
